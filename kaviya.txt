@@ -1,0 +1,83 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Item {
+    String name;
+    double price;
+    int quantity;
+
+    Item(String name, double price, int quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+    }
+}
+
+public class ShoppingCartApp {
+    private ArrayList<Item> cart;
+
+    public ShoppingCartApp() {
+        cart = new ArrayList<>();
+    }
+
+    public void addItem(String name, double price, int quantity) {
+        cart.add(new Item(name, price, quantity));
+        System.out.println("Item added.");
+    }
+
+    public void removeItem(String name) {
+        cart.removeIf(item -> item.name.equalsIgnoreCase(name));
+        System.out.println("Item removed, if present.");
+    }
+
+    public void displayCart() {
+        System.out.println("Cart Contents:");
+        double total = 0;
+        for (Item item : cart) {
+            double cost = item.price * item.quantity;
+            total += cost;
+            System.out.printf("%s x%d @ %.2f each = %.2f
+", item.name, item.quantity, item.price, cost);
+        }
+        System.out.printf("Total: %.2f
+", total);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ShoppingCartApp cart = new ShoppingCartApp();
+
+        while (true) {
+            System.out.println("
+1. Add Item
+2. Remove Item
+3. View Cart
+4. Exit");
+            System.out.print("Select an option: ");
+            int choice = sc.nextInt();
+
+            if (choice == 1) {
+                System.out.print("Item name: ");
+                String name = sc.next();
+                System.out.print("Price: ");
+                double price = sc.nextDouble();
+                System.out.print("Quantity: ");
+                int quantity = sc.nextInt();
+                cart.addItem(name, price, quantity);
+            } else if (choice == 2) {
+                System.out.print("Item name to remove: ");
+                String name = sc.next();
+                cart.removeItem(name);
+            } else if (choice == 3) {
+                cart.displayCart();
+            } else if (choice == 4) {
+                System.out.println("Thank you for shopping!");
+                cart.displayCart();
+                break;
+            } else {
+                System.out.println("Invalid option. Try again.");
+            }
+        }
+        sc.close();
+    }
+}
